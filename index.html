@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Educación Tecnológica 3° Año · Proyecto Tecnológico & 2° Cuatrimestre</title>
+<style>
+  :root {
+    --bg: #0b1120; --card: #162033; --card2: #1e293b; --border: #2c3e5a;
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8;
+    --emerald: #34d399; --amber: #fbbf24; --rose: #fb7185; --indigo: #818cf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    background: radial-gradient(circle at top right, #172554 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.5; min-height: 100vh;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 16px 16px 48px; }
+  .hero {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px 20px; margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .hero h1 { margin: 0 0 4px; font-size: 1.45rem; }
+  .hero p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab-btn {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    padding: 9px 14px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 0.9rem;
+  }
+  .tab-btn.active { background: var(--accent); color: #082f49; border-color: var(--accent); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 14px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--accent); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .step-card {
+    background: var(--card2); border-left: 4px solid var(--emerald);
+    border-radius: 10px; padding: 10px 12px;
+  }
+  .step-card strong { color: var(--emerald); }
+  .btn {
+    background: var(--accent); color: #082f49; border: none; border-radius: 9px;
+    padding: 9px 14px; font-weight: 800; cursor: pointer; font-size: 0.88rem;
+  }
+  .btn.ok { background: var(--emerald); color: #052e16; }
+  .btn.sec { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
+  .btn.warn { background: var(--rose); color: #4c0519; }
+  .callout {
+    border-radius: 10px; padding: 10px 14px; margin: 10px 0;
+    background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.35);
+    font-size: 0.92rem;
+  }
+  .callout.ok { background: rgba(52,211,153,.12); border-color: rgba(52,211,153,.35); }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; }
+  th { background: var(--card2); color: var(--accent); }
+  textarea {
+    width: 100%; min-height: 54px; background: #0f172a; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px;
+    font-family: inherit; font-size: 0.88rem; margin-top: 4px;
+  }
+  .pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 0.78rem; font-weight: 700; background: rgba(251,191,36,.18); color: var(--amber);
+  }
+  /* Print view */
+  .print-only { display: none; }
+  @media print {
+    @page { size: A4 portrait; margin: 10mm 11mm; }
+    body { background: #fff !important; color: #0f172a !important; font-size: 9.4pt; line-height: 1.34; }
+    .no-print { display: none !important; }
+    .print-only { display: block !important; }
+    .p-page { page-break-after: always; }
+    .p-page:last-child { page-break-after: auto; }
+    .p-h1 { font-size: 13pt; border-bottom: 2px solid #0f172a; padding-bottom: 3px; margin: 0 0 6px; display: flex; justify-content: space-between; }
+    .p-h2 { font-size: 10.2pt; background: #f1f5f9; border-left: 4px solid #0f172a; padding: 3px 7px; margin: 7px 0 4px; }
+    .p-box { border: 1px solid #94a3b8; border-radius: 5px; padding: 6px 8px; margin-bottom: 6px; }
+    .p-tbl { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 4px 0 6px; }
+    .p-tbl th, .p-tbl td { border: 1px solid #94a3b8; padding: 4px 5px; color: #0f172a !important; background: #fff !important; }
+    .p-tbl th { background: #e2e8f0 !important; }
+    .p-line { border-bottom: 1px dashed #94a3b8; height: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container no-print">
+  <div class="hero">
+    <div>
+      <h1>⚙️ Educación Tecnológica 3° (3° 3ª) · 2° Cuatrimestre</h1>
+      <p>Proyecto Tecnológico Paso a Paso · Técnicas · Análisis de Producto · Sistemas y Control</p>
+    </div>
+    <button class="btn ok" onclick="window.print()">🖨️ Imprimir Guía Completa + Práctica (A4)</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="proyecto">1. 🎯 Proyecto Tecnológico (Clave)</button>
+    <button class="tab-btn" data-tab="tecnicas">2. ⚙️ Técnicas y Análisis</button>
+    <button class="tab-btn" data-tab="sistemas">3. 🔌 Sistemas, Bloques y Control</button>
+    <button class="tab-btn" data-tab="quiz">4. 📝 Simulacro (1 al 10)</button>
+  </div>
+
+  <!-- TAB 1: PROYECTO TECNOLÓGICO -->
+  <section id="tab-proyecto" class="panel active">
+    <div class="card">
+      <h2>🎯 ¿Qué es un Proyecto Tecnológico?</h2>
+      <div class="callout ok">
+        <strong>Definición exacta de carpeta (la del 10):</strong> Es un <strong>proceso organizado</strong> que busca <strong>resolver problemas o satisfacer necesidades</strong> mediante la planificación y creación de una propuesta.
+      </div>
+      <div class="grid2">
+        <div class="step-card"><strong>1. Identificación del problema o necesidad:</strong> Reconocer qué situación real necesita una solución o mejora.</div>
+        <div class="step-card"><strong>2. Búsqueda de posibles soluciones:</strong> Pensar varias ideas o alternativas distintas para resolverlo.</div>
+        <div class="step-card"><strong>3. Selección de la propuesta más adecuada:</strong> Elegir la mejor idea según nuestros materiales, costos y posibilidades.</div>
+        <div class="step-card"><strong>4. Planificación de materiales y pasos:</strong> Dibujar un boceto, anotar materiales/herramientas y ordenar los pasos.</div>
+        <div class="step-card"><strong>5. Construcción o ejecución:</strong> Poner manos a la obra: cortar, pegar, armar o fabricar la propuesta.</div>
+        <div class="step-card"><strong>6. Evaluación del resultado final:</strong> Probar si funcionó y resolvió el problema inicial.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ Practicador Interactivo de Casos Problemáticos (¡Como pide la profe!)</h2>
+      <p style="margin-top:0;color:var(--muted);">Elegí un caso, escribí brevemente cómo resolverías las 6 etapas (o compará con la solución modelo) para entrenar para mañana:</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="btn sm" data-caso="borradores">Caso 1: Borradores en el aula (TP 1)</button>
+        <button class="btn sec sm" data-caso="barro">Caso 2: Agua y barro en la entrada (TP Eval.)</button>
+        <button class="btn sec sm" data-caso="botellas">Caso 3 (Nuevo): Botellas/útiles tirados en el patio</button>
+      </div>
+      <div id="casoStage"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: TÉCNICAS Y ANÁLISIS -->
+  <section id="tab-tecnicas" class="panel">
+    <div class="card">
+      <h2>⚙️ ¿Qué es una Técnica? (Definición completa)</h2>
+      <div class="callout">
+        Una técnica es un <strong>conjunto de pasos o procedimientos</strong> ordenados que realiza un <strong>operador</strong> utilizando <strong>materiales y herramientas</strong> para alcanzar un <strong>objetivo</strong> o resolver un problema.
+      </div>
+      <table>
+        <thead><tr><th>Aspecto</th><th>Técnica Artesanal</th><th>Técnica Industrial</th></tr></thead>
+        <tbody>
+          <tr><td><strong>¿Quién trabaja?</strong></td><td>Las personas directamente.</td><td>Máquinas y personas (alta automatización).</td></tr>
+          <tr><td><strong>Herramientas / Máquinas</strong></td><td>Herramientas manuales o máquinas simples.</td><td>Maquinarias complejas y tecnologías avanzadas.</td></tr>
+          <tr><td><strong>Velocidad y cantidad</strong></td><td>Producción lenta, pieza por pieza.</td><td>Producción rápida, en serie y en masa.</td></tr>
+          <tr><td><strong>Resultado</strong></td><td>Productos únicos o con variaciones entre sí.</td><td>Todos los productos son iguales (estandarizados).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>🔍 Los 9 Análisis de un Producto (Ejemplo: Celular)</h2>
+      <div class="grid2">
+        <div class="step-card"><strong>Morfológico:</strong> Forma, tamaño y color (rectangular, ~15 cm, negro).</div>
+        <div class="step-card"><strong>Estructural:</strong> Partes que lo integran (pantalla, batería, carcasa, placa).</div>
+        <div class="step-card"><strong>Funcional / Funcionamiento:</strong> Para qué sirve y cómo funciona.</div>
+        <div class="step-card"><strong>Económico:</strong> Costo de fabricación, precio de venta y mantenimiento.</div>
+        <div class="step-card"><strong>Relacional:</strong> Cómo se vincula con las personas y el entorno (mensajes, trabajo).</div>
+        <div class="step-card"><strong>Histórico / Surgimiento:</strong> Cómo era antes (con cable) y cómo evolucionó (portátil).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SISTEMAS Y CONTROL -->
+  <section id="tab-sistemas" class="panel">
+    <div class="card">
+      <h2>🔌 Sistemas, Subsistemas y Diagrama de Bloques</h2>
+      <div class="callout">
+        • <strong>Sistema:</strong> conjunto de partes organizadas que trabajan juntas para lograr un objetivo común.<br>
+        • <strong>Subsistema:</strong> sistema más chico con una tarea específica dentro de un sistema mayor.<br>
+        • <strong>Caso Licuadora:</strong> Entradas = energía eléctrica, fruta, leche, hielo | Subsistemas = cable/enchufe, botón, motor, cuchillas | Salida = licuado.
+      </div>
+      <table>
+        <thead><tr><th>Símbolo</th><th>Nombre</th><th>Qué representa</th><th>Ejemplos</th></tr></thead>
+        <tbody>
+          <tr><td>☁️ <strong>Nube</strong></td><td>Fuente / Sumidero</td><td>Recurso externo fuera del sistema</td><td>Sol, red eléctrica, red de agua</td></tr>
+          <tr><td>🟩 <strong>Bloque</strong></td><td>Elemento / Subsistema</td><td>Transforma, almacena o transporta materia, energía o info</td><td>Motor, licuadora, batería</td></tr>
+          <tr><td>⋈ <strong>Válvula</strong></td><td>Elemento de Control</td><td>Regula el paso o cantidad de un flujo</td><td>Interruptor, llave de paso, semáforo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>🤖 Sistemas de Control: Manual vs. Automático</h2>
+      <div class="grid2">
+        <div class="step-card"><strong>Control Manual:</strong> Necesita la acción directa de una <strong>persona</strong> (ej. prender la luz con una tecla).</div>
+        <div class="step-card"><strong>Control Automático:</strong> Funciona de manera <strong>autónoma</strong> usando:<br>
+          1) <strong>Sensores:</strong> detectan cambios y dan información.<br>
+          2) <strong>Controlador:</strong> procesa la info y decide.<br>
+          3) <strong>Actuadores:</strong> ejecutan la acción (motor, foco, bomba).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SIMULACRO -->
+  <section id="tab-quiz" class="panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h2 style="margin:0;">📝 Simulacro Tipo Prueba (10 preguntas · Nota del 1 al 10)</h2>
+        <button class="btn sec sm" id="btn-q-reset">↻ Reiniciar</button>
+      </div>
+      <div id="quizStage"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== VERSIÓN IMPRIMIBLE A4 (3 PÁGINAS) ==================== -->
+<div class="print-only">
+  <div class="p-page">
+    <div class="p-h1"><strong>⚙️ EDUCACIÓN TECNOLÓGICA 3° · RESUMEN FÁCIL (2° CUATRIMESTRE)</strong><span>Lectura rápida</span></div>
+    <div class="p-h2">1. Proyecto Tecnológico y sus 6 Etapas (en orden)</div>
+    <div class="p-box">
+      <strong>¿Qué es?</strong> Es un <strong>proceso organizado</strong> que busca <strong>resolver problemas o satisfacer necesidades</strong> mediante la planificación y creación de una propuesta.<br>
+      <strong>1) Identificación del problema o necesidad:</strong> reconocer la situación que necesita solución.<br>
+      <strong>2) Búsqueda de posibles soluciones:</strong> pensar distintas ideas para resolverlo.<br>
+      <strong>3) Selección de la propuesta más adecuada:</strong> elegir la más conveniente según materiales y posibilidades.<br>
+      <strong>4) Planificación de materiales y pasos:</strong> hacer un boceto, listar materiales y ordenar pasos.<br>
+      <strong>5) Construcción o ejecución:</strong> realizar, cortar, pegar y armar la propuesta.<br>
+      <strong>6) Evaluación del resultado final:</strong> probar si funcionó y resolvió el problema.
+    </div>
+    <div class="p-h2">2. Técnica (Artesanal vs. Industrial) y Análisis de Producto</div>
+    <div class="p-box">
+      <strong>Técnica:</strong> pasos o procedimientos ordenados que realiza un <strong>operador</strong> con <strong>materiales y herramientas</strong> para alcanzar un <strong>objetivo</strong>.<br>
+      • <strong>Artesanal:</strong> personas directamente, herramientas simples, lenta, piezas únicas o con variaciones.<br>
+      • <strong>Industrial:</strong> máquinas complejas/automatizadas, producción rápida en serie/masa, piezas iguales.<br>
+      • <strong>Análisis de producto:</strong> <em>Morfológico</em> (forma/color) · <em>Estructural</em> (partes) · <em>Funcional</em> (para qué sirve) · <em>Económico</em> (costo/venta) · <em>Relacional</em> (uso con personas) · <em>Histórico</em> (cómo evolucionó).
+    </div>
+    <div class="p-h2">3. Sistemas, Bloques y Control (Manual vs. Automático)</div>
+    <div class="p-box">
+      • <strong>Sistema:</strong> conjunto de partes organizadas que trabajan juntas para un objetivo. <strong>Subsistema:</strong> parte menor con tarea específica.<br>
+      • <strong>Diagrama de bloques:</strong> <strong>Nube</strong> (fuente externa: Sol, red eléctrica) · <strong>Bloque</strong> (transforma: motor, batería) · <strong>Válvula</strong> (controla flujo: interruptor, llave).<br>
+      • <strong>Control Manual:</strong> requiere acción de la persona. <strong>Control Automático:</strong> autónomo con <strong>Sensor</strong> (detecta) → <strong>Controlador</strong> (decide) → <strong>Actuador</strong> (ejecuta: motor, foco).
+    </div>
+  </div>
+
+  <div class="p-page">
+    <div class="p-h1"><strong>📝 PRÁCTICA ESCRITA · PROYECTO TECNOLÓGICO (PARA COMPLETAR)</strong><span>Alumno: _______________</span></div>
+    <div class="p-h2">A. Completá las 6 etapas aplicadas a este Caso Problemático Nuevo</div>
+    <div class="p-box">
+      <strong>Situación:</strong> <em>"En el aula, muchos alumnos dejan sus camperas y mochilas en el piso porque no hay dónde colgarlas, y se ensucian o hacen tropezar a los compañeros."</em>
+      <table class="p-tbl" style="margin-top:6px;">
+        <thead><tr><th style="width:34%;">Etapa del Proyecto Tecnológico</th><th>¿Cómo lo resolverías en este caso?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Identificación del problema</strong></td><td><div class="p-line"></div><div class="p-line"></div></td></tr>
+          <tr><td><strong>2. Búsqueda de posibles soluciones</strong></td><td><div class="p-line"></div><div class="p-line"></div></td></tr>
+          <tr><td><strong>3. Selección de propuesta adecuada</strong></td><td><div class="p-line"></div><div class="p-line"></div></td></tr>
+          <tr><td><strong>4. Planificación (materiales y pasos)</strong></td><td><div class="p-line"></div><div class="p-line"></div></td></tr>
+          <tr><td><strong>5. Construcción o ejecución</strong></td><td><div class="p-line"></div><div class="p-line"></div></td></tr>
+          <tr><td><strong>6. Evaluación del resultado final</strong></td><td><div class="p-line"></div><div class="p-line"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="p-h2">B. Preguntas rápidas de examen</div>
+    <div class="p-box">
+      1) Completá la definición: Una técnica es un _________________ de pasos ordenados que realiza un _________________ usando _________________ para alcanzar un _________________.<br><br>
+      2) Marcá <strong>A</strong> (Artesanal) o <strong>I</strong> (Industrial): [ __ ] Producción rápida en serie · [ __ ] Piezas únicas con variaciones · [ __ ] Uso de herramientas manuales · [ __ ] Alta automatización.<br><br>
+      3) En un sistema automático (ej. luz con sensor de movimiento), ordená del 1 al 3: [ __ ] Actuador (foco) · [ __ ] Sensor (detecta movimiento) · [ __ ] Controlador (procesa y ordena).
+    </div>
+  </div>
+
+  <div class="p-page">
+    <div class="p-h1"><strong>🔑 CLAVE DE CORRECCIÓN · EDUCACIÓN TECNOLÓGICA</strong><span>Para Papá / Autochequeo</span></div>
+    <div class="p-h2">A. Solución modelo del Proyecto Tecnológico (Perchero para el aula)</div>
+    <div class="p-box">
+      1. <strong>Identificación:</strong> Mochilas y camperas en el piso del aula se ensucian y provocan tropiezos.<br>
+      2. <strong>Búsqueda:</strong> Comprar percheros metálicos, usar clavos en la pared o fabricar un perchero con listones de madera reciclada y ganchos.<br>
+      3. <strong>Selección:</strong> Fabricar un perchero con listón de madera reciclada y ganchos (económico, resistente y fácil de hacer).<br>
+      4. <strong>Planificación:</strong> Hacer boceto, juntar madera, ganchos, tornillos, lija, destornillador y fijar los pasos de armado.<br>
+      5. <strong>Construcción:</strong> Lijar la madera, medir distancias, atornillar los ganchos y fijar el perchero a la pared del aula.<br>
+      6. <strong>Evaluación:</strong> Probar durante una semana si soporta el peso y si el piso queda libre y ordenado.
+    </div>
+    <div class="p-h2">B. Respuestas rápidas</div>
+    <div class="p-box">
+      1) <strong>procedimiento</strong> (o conjunto) · <strong>operador</strong> · <strong>materiales y herramientas</strong> · <strong>objetivo</strong>.<br>
+      2) <strong>I</strong> (rápida en serie) · <strong>A</strong> (piezas únicas) · <strong>A</strong> (manuales) · <strong>I</strong> (automatización).<br>
+      3) <strong>1°</strong> Sensor · <strong>2°</strong> Controlador · <strong>3°</strong> Actuador.
+    </div>
+  </div>
+</div>
+
+<script>
+const CASOS = {
+  borradores: {
+    titulo: 'Soporte para borradores en el aula (TP N° 1 oficial)',
+    desc: 'En el aula no había un lugar fijo para guardar los borradores de pizarra; se caían al piso o se perdían.',
+    sols: [
+      'En el aula no había un lugar fijo para guardar los borradores de pizarra.',
+      'Colocar una caja sobre el escritorio, usar una repisa pequeña o construir un soporte con materiales reciclados.',
+      'Fabricar un soporte para borradores usando cartón y botellas plásticas reutilizadas (sin costo y fácil de conseguir).',
+      'Hacer un boceto de la idea, anotar los materiales necesarios (cartón, botellas, pegamento, tijera) y organizar los pasos.',
+      'Cortar, pegar y ensamblar las piezas hasta obtener el porta-borrador.',
+      'Colocarlo junto a la pizarra y observar varios días si los borradores permanecían ordenados y fáciles de encontrar.'
+    ]
+  },
+  barro: {
+    titulo: 'Agua y barro en la entrada del colegio (TP Evaluativo, Punto 5)',
+    desc: 'En la entrada del colegio los días de lluvia se genera acumulación de agua y barro, dificultando el paso de los estudiantes.',
+    sols: [
+      'Los días de lluvia se acumula agua y barro en la entrada del colegio dificultando el paso.',
+      'Construir tubos de desagüe, hacer una canaleta lateral o armar un sendero elevado con piedras/baldosas.',
+      'Colocar tubos/canaletas de desagüe para que el agua escurra (solución duradera y económica).',
+      'Medir la entrada, conseguir caños/canaletas y herramientas, y organizar los pasos de excavación y colocación.',
+      'Cavar la zanja, colocar los tubos hacia el desagüe y nivelar el paso.',
+      'Observar el próximo día de lluvia si el agua escurre bien y los alumnos pasan sin barro.'
+    ]
+  },
+  botellas: {
+    titulo: 'Caso Nuevo: Botellas plásticas tiradas en el patio',
+    desc: 'Después del recreo quedan muchas botellas plásticas tiradas en el patio porque los cestos comunes se llenan rápido.',
+    sols: [
+      'Faltan lugares específicos para juntar botellas plásticas en el patio y se ensucia la escuela.',
+      'Poner bolsas comunes, pedir más cestos municipales o fabricar contenedores recicladores con cajas grandes o aros.',
+      'Fabricar 2 contenedores recicladores identificados para botellas usando cajas reforzadas o tachos reciclados.',
+      'Dibujar el diseño, juntar cajas/tachos, bolsas grandes, cartulina y cinta, y repartir tareas.',
+      'Armar, forrar, rotular "SOLO BOTELLAS" y ubicarlos en lugares visibles del patio.',
+      'Controlar durante una semana si los chicos tiran las botellas ahí y el patio queda limpio.'
+    ]
+  }
+};
+const ETAPAS = [
+  '1. Identificación del problema o necesidad',
+  '2. Búsqueda de posibles soluciones',
+  '3. Selección de la propuesta más adecuada',
+  '4. Planificación de materiales y pasos',
+  '5. Construcción o ejecución',
+  '6. Evaluación del resultado final'
+];
+let curCaso = 'borradores', showSol = false;
+function renderCaso() {
+  const c = CASOS[curCaso];
+  document.getElementById('casoStage').innerHTML = `
+    <div class="callout"><strong>${c.titulo}:</strong> ${c.desc}</div>
+    <div style="margin-bottom:10px;">
+      <button class="btn ok sm" id="btnToggleSol">${showSol ? '🙈 Ocultar respuestas modelo' : '👁️ Ver respuestas modelo de las 6 etapas'}</button>
+    </div>
+    <div class="grid2">
+      ${ETAPAS.map((et, i) => `
+        <div class="step-card">
+          <strong>${et}</strong>
+          <textarea placeholder="Escribí acá qué harías en esta etapa..."></textarea>
+          ${showSol ? `<div style="margin-top:6px;font-size:0.84rem;color:#a7f3d0;">✅ <strong>Modelo:</strong> ${c.sols[i]}</div>` : ''}
+        </div>`).join('')}
+    </div>`;
+  document.getElementById('btnToggleSol').addEventListener('click', () => { showSol = !showSol; renderCaso(); });
+}
+document.querySelectorAll('[data-caso]').forEach(b => b.addEventListener('click', () => {
+  curCaso = b.getAttribute('data-caso'); showSol = false;
+  document.querySelectorAll('[data-caso]').forEach(x => x.classList.toggle('sec', x !== b));
+  renderCaso();
+}));
+renderCaso();
+
+const QS = [
+  { q: '¿Qué es un Proyecto Tecnológico?', opts: ['Copiar una lámina de internet', 'Un proceso organizado para resolver problemas o satisfacer necesidades mediante una propuesta', 'Usar únicamente máquinas industriales'], ans: 1, exp: 'Definición exacta de carpeta: proceso organizado que busca resolver problemas o satisfacer necesidades.' },
+  { q: '¿Cuál es el ORDEN correcto de las primeras 3 etapas del Proyecto Tecnológico?', opts: ['Selección → Construcción → Identificación', 'Identificación del problema → Búsqueda de posibles soluciones → Selección de propuesta', 'Planificación → Identificación → Evaluación'], ans: 1, exp: 'Primero identificás el problema, luego buscás ideas y recién ahí elegís la más adecuada.' },
+  { q: 'En la etapa de "Planificación de materiales y pasos", ¿qué se hace?', opts: ['Se prueba el objeto terminado', 'Se hace un boceto, se anotan materiales y se ordenan los pasos', 'Se busca el problema en la escuela'], ans: 1, exp: 'Antes de construir, se dibuja el boceto y se organizan materiales y pasos.' },
+  { q: '¿Cuál es la última etapa del Proyecto Tecnológico?', opts: ['Evaluación del resultado final', 'Construcción o ejecución', 'Búsqueda de posibles soluciones'], ans: 0, exp: 'La 6ª etapa comprueba si la solución funcionó y resolvió el problema.' },
+  { q: 'Una técnica es un conjunto de pasos ordenados que realiza un ________ con herramientas para lograr un ________:', opts: ['robot / producto igual', 'operador / objetivo', 'sensor / boceto'], ans: 1, exp: 'Definición de TP Integrador: operador + procedimiento + herramientas + objetivo.' },
+  { q: 'La producción rápida, en serie, automatizada y con productos todos iguales corresponde a la:', opts: ['Técnica Artesanal', 'Técnica Industrial', 'Evaluación morfológica'], ans: 1, exp: 'La técnica industrial usa máquinas complejas y produce en serie productos idénticos.' },
+  { q: 'El análisis que estudia la FORMA, tamaño y color de un producto es el:', opts: ['Análisis Morfológico', 'Análisis Económico', 'Análisis Relacional'], ans: 0, exp: 'Morfológico = forma; Estructural = partes; Funcional = para qué sirve.' },
+  { q: 'En un diagrama de bloques, ¿qué representa la NUBE?', opts: ['Un motor eléctrico', 'Un interruptor manual', 'Una fuente o sumidero externo fuera del sistema (ej. Sol o red eléctrica)'], ans: 2, exp: 'La nube representa recursos externos al límite del sistema.' },
+  { q: 'Un sistema de iluminación que se prende solo cuando detecta movimiento tiene:', opts: ['Control Manual', 'Control Automático', 'Técnica Artesanal'], ans: 1, exp: 'Actúa de manera autónoma mediante sensor, controlador y actuador.' },
+  { q: 'En un sistema automático, ¿qué componente DETECTA cambios del entorno y envía información?', opts: ['Actuador', 'Sensor', 'Válvula manual'], ans: 1, exp: 'Sensor (detecta) → Controlador (procesa) → Actuador (ejecuta).' }
+];
+const qAns = {};
+function renderQuiz() {
+  const done = QS.filter((_, i) => qAns[i] !== undefined).length;
+  const ok = QS.filter((q, i) => qAns[i] === q.ans).length;
+  document.getElementById('quizStage').innerHTML = `
+    ${done === QS.length ? `<div class="callout ok">🏁 <strong>Nota del Simulacro: ${ok} / 10</strong> (${ok >= 6 ? '¡Aprobado!' : 'Repasar las que fallaron'})</div>` : ''}
+    ${QS.map((q, i) => {
+      const p = qAns[i];
+      return `<div class="step-card" style="margin-bottom:10px;border-left-color:var(--accent);">
+        <div style="font-weight:700;margin-bottom:6px;">${i+1}. ${q.q}</div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          ${q.opts.map((o, oi) => `<button class="btn sm ${p===undefined?'sec':(oi===q.ans?'ok':(oi===p?'warn':'sec'))}" style="text-align:left;" data-qi="${i}" data-oi="${oi}" ${p!==undefined?'disabled':''}>${o}</button>`).join('')}
+        </div>
+        ${p!==undefined ? `<div style="margin-top:6px;font-size:0.84rem;color:${p===q.ans?'#34d399':'#fca5a5'};">${p===q.ans?'✅ ¡Correcto!':'❌ Revisar:'} ${q.exp}</div>` : ''}
+      </div>`;
+    }).join('')}`;
+  document.querySelectorAll('[data-qi]').forEach(b => b.addEventListener('click', () => {
+    qAns[Number(b.getAttribute('data-qi'))] = Number(b.getAttribute('data-oi'));
+    renderQuiz();
+  }));
+}
+document.getElementById('btn-q-reset').addEventListener('click', () => {
+  Object.keys(qAns).forEach(k => delete qAns[k]);
+  renderQuiz();
+});
+renderQuiz();
+
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tab-btn').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + b.getAttribute('data-tab')));
+}));
+</script>
+</body>
+</html>
