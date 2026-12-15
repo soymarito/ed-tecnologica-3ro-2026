@@ -572,7 +572,7 @@ function renderOral() {
     </div>
     <div class="callout" style="font-size:1.05rem;font-weight:700;">❓ ${item.q}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
-      <button class="btn ok" id="o-dictate">${oralListening ? '⏹️ Detener dictado' : '🎙️ Dictar respuesta (transcribe)'}</button>
+      <button class="btn ok" id="o-dictate">${oralListening ? '⏸️ Pausar dictado' : (oralSavedText ? '🎙️ Continuar dictando' : '🎙️ Empezar a dictar')}</button>
       <button class="btn sec" id="o-rec">${oralAudioRec ? '⏹️ Detener audio' : '🔴 Grabar mi voz (audio)'}</button>
       <button class="btn" id="o-eval">✅ Evaluar mi respuesta</button>
       <button class="btn sec" id="o-clear">🗑️ Limpiar</button>
@@ -603,7 +603,7 @@ function renderOral() {
     const stEl = document.getElementById('o-status');
     if (stEl) stEl.textContent = '';
     const btnD = document.getElementById('o-dictate');
-    if (btnD) btnD.textContent = '🎙️ Dictar respuesta (transcribe)';
+    if (btnD) btnD.textContent = '🎙️ Empezar a dictar';
   });
   document.getElementById('o-eval').addEventListener('click', () => {
     const txt = (document.getElementById('o-text').value || '').toLowerCase();
@@ -633,8 +633,8 @@ function renderOral() {
     const btnEl = document.getElementById('o-dictate');
     if (oralListening) {
       stopAllOral();
-      if (btnEl) btnEl.textContent = '🎙️ Dictar respuesta (transcribe)';
-      if (statusEl) statusEl.textContent = '⏹️ Dictado detenido. Tocá "Evaluar mi respuesta".';
+      if (btnEl) btnEl.textContent = oralSavedText ? '🎙️ Continuar dictando' : '🎙️ Empezar a dictar';
+      if (statusEl) statusEl.textContent = '⏸️ Dictado en pausa. Tocá "Continuar dictando" para seguir, o "Evaluar mi respuesta".';
       return;
     }
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -646,7 +646,7 @@ function renderOral() {
     oralListening = true;
     oralSavedText = (txEl?.value || '').trim();
     const isAndroid = /Android/i.test(navigator.userAgent || '');
-    if (btnEl) btnEl.textContent = '⏹️ Detener dictado';
+    if (btnEl) btnEl.textContent = '⏸️ Pausar dictado';
     if (statusEl) statusEl.textContent = '🔴 Escuchando en español (es-AR)... hablá claro cerca del micrófono.';
 
     function startCycle() {
@@ -675,11 +675,11 @@ function renderOral() {
           if (err === 'no-speech' && oralListening) return;
           if (err === 'aborted') return;
           oralListening = false;
-          if (btnEl) btnEl.textContent = '🎙️ Dictar respuesta (transcribe)';
+          if (btnEl) btnEl.textContent = oralSavedText ? '🎙️ Continuar dictando' : '🎙️ Empezar a dictar';
           if (statusEl) {
             if (err === 'not-allowed' || err === 'service-not-allowed') statusEl.textContent = '❌ Permiso de micrófono denegado. Habilitalo en el candado de la barra de direcciones.';
             else if (err === 'network') statusEl.textContent = '❌ El dictado de Chrome requiere conexión a internet.';
-            else statusEl.textContent = '⚠️ Dictado detenido (' + err + ').';
+            else statusEl.textContent = '⏸️ Dictado en pausa (' + err + '). Tocá "Continuar dictando" si querés agregar más.';
           }
         };
         oralSpeechRec.onend = () => {
@@ -687,14 +687,14 @@ function renderOral() {
             setTimeout(startCycle, 150);
           } else {
             oralListening = false;
-            if (btnEl) btnEl.textContent = '🎙️ Dictar respuesta (transcribe)';
-            if (statusEl && statusEl.textContent.startsWith('🔴')) statusEl.textContent = '⏹️ Dictado finalizado. Tocá "Evaluar mi respuesta" o volvé a dictar para agregar más.';
+            if (btnEl) btnEl.textContent = oralSavedText ? '🎙️ Continuar dictando' : '🎙️ Empezar a dictar';
+            if (statusEl && statusEl.textContent.startsWith('🔴')) statusEl.textContent = '⏸️ Dictado en pausa. Tocá "Continuar dictando" para seguir, o "Evaluar mi respuesta".';
           }
         };
         oralSpeechRec.start();
       } catch (e) {
         oralListening = false;
-        if (btnEl) btnEl.textContent = '🎙️ Dictar respuesta (transcribe)';
+        if (btnEl) btnEl.textContent = oralSavedText ? '🎙️ Continuar dictando' : '🎙️ Empezar a dictar';
         if (statusEl) statusEl.textContent = '⚠️ No se pudo iniciar el dictado: ' + e.message;
       }
     }
