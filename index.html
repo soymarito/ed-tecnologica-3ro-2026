@@ -544,10 +544,16 @@ const ORAL_QS = [
   { cat: 'sistemas', label: 'Control', q: 'En un sistema automático (como iluminación con sensor), ¿qué hacen Sensor, Controlador y Actuador?', keys: ['detecta', 'procesa', 'ejecuta', 'luz'], model: '1) Sensor: detecta cambios del entorno (movimiento) y envía información. 2) Controlador/Regulador: procesa la información, regula la energía y decide. 3) Actuador: ejecuta la acción final (enciende la luz LED).' }
 ];
 
-let oralIdx = 0, oralRec = null, oralChunks = [], oralAudioUrl = null, oralSpeechRec = null, oralListening = false;
+let oralIdx = 0, oralRec = null, oralChunks = [], oralAudioUrl = null, oralSpeechRec = null, oralListening = false, oralAudioRec = false, oralSavedText = '';
 function getFilteredOral() {
   const f = document.getElementById('oral-filter')?.value || 'all';
   return f === 'all' ? ORAL_QS : ORAL_QS.filter(q => q.cat === f);
+}
+function stopAllOral() {
+  oralListening = false;
+  oralAudioRec = false;
+  try { if (oralSpeechRec) { oralSpeechRec.onend = null; oralSpeechRec.onerror = null; oralSpeechRec.stop(); } } catch(e){}
+  try { if (oralRec && oralRec.state !== 'inactive') oralRec.stop(); } catch(e){}
 }
 function renderOral() {
   const list = getFilteredOral();
@@ -566,17 +572,19 @@ function renderOral() {
     </div>
     <div class="callout" style="font-size:1.05rem;font-weight:700;">❓ ${item.q}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
-      <button class="btn ok" id="o-rec">${oralListening ? '⏹️ Detener grabación' : '🎙️ Grabar respuesta en voz alta'}</button>
-      <button class="btn sec" id="o-eval">✅ Evaluar mi respuesta</button>
+      <button class="btn ok" id="o-dictate">${oralListening ? '⏹️ Detener dictado' : '🎙️ Dictar respuesta (transcribe)'}</button>
+      <button class="btn sec" id="o-rec">${oralAudioRec ? '⏹️ Detener audio' : '🔴 Grabar mi voz (audio)'}</button>
+      <button class="btn" id="o-eval">✅ Evaluar mi respuesta</button>
       <button class="btn sec" id="o-show">👁️ Ver respuesta modelo</button>
     </div>
-    <textarea id="o-text" placeholder="Acá aparece lo que decís por micrófono (o podés escribir tu resumen para practicar)..."></textarea>
+    <div id="o-status" style="font-size:0.84rem;color:var(--amber);margin-bottom:6px;min-height:18px;"></div>
+    <textarea id="o-text" placeholder="Acá aparece lo que dictás por micrófono (o podés escribir/pegar tu respuesta)..."></textarea>
     <div id="o-audio-wrap" style="margin-top:8px;">${oralAudioUrl ? `<audio controls src="${oralAudioUrl}" style="width:100%;height:36px;"></audio>` : ''}</div>
     <div id="o-eval-res" style="margin-top:8px;"></div>
     <div id="o-model-res" style="display:none;margin-top:8px;" class="callout ok"><strong>Respuesta modelo ideal para decirle a la profe:</strong><br>${item.model}</div>
   `;
-  document.getElementById('o-prev').addEventListener('click', () => { oralIdx = (oralIdx - 1 + list.length) % list.length; oralAudioUrl = null; renderOral(); });
-  document.getElementById('o-next').addEventListener('click', () => { oralIdx = (oralIdx + 1) % list.length; oralAudioUrl = null; renderOral(); });
+  document.getElementById('o-prev').addEventListener('click', () => { stopAllOral(); oralIdx = (oralIdx - 1 + list.length) % list.length; oralAudioUrl = null; oralSavedText = ''; renderOral(); });
+  document.getElementById('o-next').addEventListener('click', () => { stopAllOral(); oralIdx = (oralIdx + 1) % list.length; oralAudioUrl = null; oralSavedText = ''; renderOral(); });
   document.getElementById('o-show').addEventListener('click', () => {
     const el = document.getElementById('o-model-res');
     el.style.display = el.style.display === 'none' ? 'block' : 'none';
@@ -595,14 +603,86 @@ function renderOral() {
         ${miss.length ? `⚠️ <strong>Te faltó incluir:</strong> ${miss.join(', ')}` : '🎉 ¡Excelente! Incluiste todos los conceptos clave.'}
       </div>`;
   });
-  document.getElementById('o-rec').addEventListener('click', async () => {
+  document.getElementById('o-dictate').addEventListener('click', () => {
+    const statusEl = document.getElementById('o-status');
+    const txEl = document.getElementById('o-text');
+    const btnEl = document.getElementById('o-dictate');
     if (oralListening) {
-      oralListening = false;
-      try { oralRec && oralRec.stop(); } catch(e){}
-      try { oralSpeechRec && oralSpeechRec.stop(); } catch(e){}
-      renderOral();
+      stopAllOral();
+      if (btnEl) btnEl.textContent = '🎙️ Dictar respuesta (transcribe)';
+      if (statusEl) statusEl.textContent = '⏹️ Dictado detenido. Tocá "Evaluar mi respuesta".';
       return;
     }
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      if (statusEl) statusEl.textContent = '⚠️ Tu navegador no soporta dictado directo (usá Chrome o Edge, o el micrófono del teclado del celular).';
+      return;
+    }
+    stopAllOral();
+    oralListening = true;
+    oralSavedText = (txEl?.value || '').trim();
+    const isAndroid = /Android/i.test(navigator.userAgent || '');
+    if (btnEl) btnEl.textContent = '⏹️ Detener dictado';
+    if (statusEl) statusEl.textContent = '🔴 Escuchando en español (es-AR)... hablá claro cerca del micrófono.';
+
+    function startCycle() {
+      if (!oralListening) return;
+      try {
+        oralSpeechRec = new SR();
+        oralSpeechRec.lang = 'es-AR';
+        oralSpeechRec.interimResults = true;
+        oralSpeechRec.continuous = !isAndroid;
+        let cycleFinal = '';
+        oralSpeechRec.onresult = ev => {
+          if (!oralListening) return;
+          let fin = '', inter = '';
+          for (let i = ev.resultIndex; i < ev.results.length; i++) {
+            const t = ev.results[i][0]?.transcript || '';
+            if (ev.results[i].isFinal) fin += ' ' + t;
+            else inter += ' ' + t;
+          }
+          if (fin.trim()) {
+            cycleFinal = (cycleFinal + ' ' + fin).trim();
+            oralSavedText = (oralSavedText + ' ' + fin).trim();
+          }
+          const show = (oralSavedText + (inter.trim() ? ' ' + inter.trim() : '')).trim();
+          if (txEl) txEl.value = show;
+        };
+        oralSpeechRec.onerror = ev => {
+          const err = ev?.error || '';
+          if (err === 'no-speech' && oralListening) return;
+          if (err === 'aborted') return;
+          oralListening = false;
+          if (btnEl) btnEl.textContent = '🎙️ Dictar respuesta (transcribe)';
+          if (statusEl) {
+            if (err === 'not-allowed' || err === 'service-not-allowed') statusEl.textContent = '❌ Permiso de micrófono denegado. Habilitalo en el candado de la barra de direcciones.';
+            else if (err === 'network') statusEl.textContent = '❌ El dictado de Chrome requiere conexión a internet.';
+            else statusEl.textContent = '⚠️ Dictado detenido (' + err + ').';
+          }
+        };
+        oralSpeechRec.onend = () => {
+          if (oralListening) setTimeout(startCycle, 120);
+        };
+        oralSpeechRec.start();
+      } catch (e) {
+        oralListening = false;
+        if (btnEl) btnEl.textContent = '🎙️ Dictar respuesta (transcribe)';
+        if (statusEl) statusEl.textContent = '⚠️ No se pudo iniciar el dictado: ' + e.message;
+      }
+    }
+    startCycle();
+  });
+
+  document.getElementById('o-rec').addEventListener('click', async () => {
+    const statusEl = document.getElementById('o-status');
+    const btnRec = document.getElementById('o-rec');
+    if (oralAudioRec) {
+      stopAllOral();
+      if (btnRec) btnRec.textContent = '🔴 Grabar mi voz (audio)';
+      if (statusEl) statusEl.textContent = '🎧 Grabación guardada abajo.';
+      return;
+    }
+    stopAllOral();
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       oralChunks = [];
@@ -616,32 +696,21 @@ function renderOral() {
         if (wrap) wrap.innerHTML = `<audio controls src="${oralAudioUrl}" style="width:100%;height:36px;"></audio>`;
       };
       oralRec.start();
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (SR) {
-        oralSpeechRec = new SR();
-        oralSpeechRec.lang = 'es-AR';
-        oralSpeechRec.continuous = true;
-        oralSpeechRec.interimResults = true;
-        oralSpeechRec.onresult = ev => {
-          let full = '';
-          for (let i = 0; i < ev.results.length; i++) full += ev.results[i][0].transcript + ' ';
-          const tx = document.getElementById('o-text');
-          if (tx) tx.value = full.trim();
-        };
-        oralSpeechRec.start();
-      }
-      oralListening = true;
-      document.getElementById('o-rec').textContent = '⏹️ Detener grabación';
+      oralAudioRec = true;
+      if (btnRec) btnRec.textContent = '⏹️ Detener audio';
+      if (statusEl) statusEl.textContent = '🔴 Grabando audio... (para transcribir usá el botón verde "Dictar respuesta").';
     } catch (err) {
-      alert('No se pudo acceder al micrófono. Podés escribir tu respuesta en el cuadro y tocar "Evaluar mi respuesta".');
+      if (statusEl) statusEl.textContent = '❌ No se pudo acceder al micrófono para grabar audio.';
     }
   });
 }
-document.getElementById('oral-filter')?.addEventListener('change', () => { oralIdx = 0; oralAudioUrl = null; renderOral(); });
+document.getElementById('oral-filter')?.addEventListener('change', () => { stopAllOral(); oralIdx = 0; oralAudioUrl = null; oralSavedText = ''; renderOral(); });
 document.getElementById('oral-random')?.addEventListener('click', () => {
+  stopAllOral();
   const list = getFilteredOral();
   oralIdx = Math.floor(Math.random() * list.length);
   oralAudioUrl = null;
+  oralSavedText = '';
   renderOral();
 });
 renderOral();
