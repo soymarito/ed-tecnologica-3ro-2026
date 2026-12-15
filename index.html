@@ -575,6 +575,7 @@ function renderOral() {
       <button class="btn ok" id="o-dictate">${oralListening ? '⏹️ Detener dictado' : '🎙️ Dictar respuesta (transcribe)'}</button>
       <button class="btn sec" id="o-rec">${oralAudioRec ? '⏹️ Detener audio' : '🔴 Grabar mi voz (audio)'}</button>
       <button class="btn" id="o-eval">✅ Evaluar mi respuesta</button>
+      <button class="btn sec" id="o-clear">🗑️ Limpiar</button>
       <button class="btn sec" id="o-show">👁️ Ver respuesta modelo</button>
     </div>
     <div id="o-status" style="font-size:0.84rem;color:var(--amber);margin-bottom:6px;min-height:18px;"></div>
@@ -588,6 +589,21 @@ function renderOral() {
   document.getElementById('o-show').addEventListener('click', () => {
     const el = document.getElementById('o-model-res');
     el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  });
+  document.getElementById('o-clear').addEventListener('click', () => {
+    stopAllOral();
+    oralSavedText = '';
+    oralAudioUrl = null;
+    const tx = document.getElementById('o-text');
+    if (tx) tx.value = '';
+    const ev = document.getElementById('o-eval-res');
+    if (ev) ev.innerHTML = '';
+    const aw = document.getElementById('o-audio-wrap');
+    if (aw) aw.innerHTML = '';
+    const stEl = document.getElementById('o-status');
+    if (stEl) stEl.textContent = '';
+    const btnD = document.getElementById('o-dictate');
+    if (btnD) btnD.textContent = '🎙️ Dictar respuesta (transcribe)';
   });
   document.getElementById('o-eval').addEventListener('click', () => {
     const txt = (document.getElementById('o-text').value || '').toLowerCase();
@@ -631,8 +647,7 @@ function renderOral() {
         oralSpeechRec = new SR();
         oralSpeechRec.lang = 'es-AR';
         oralSpeechRec.interimResults = true;
-        oralSpeechRec.continuous = !isAndroid;
-        let cycleFinal = '';
+        oralSpeechRec.continuous = true;
         oralSpeechRec.onresult = ev => {
           if (!oralListening) return;
           let fin = '', inter = '';
@@ -642,7 +657,6 @@ function renderOral() {
             else inter += ' ' + t;
           }
           if (fin.trim()) {
-            cycleFinal = (cycleFinal + ' ' + fin).trim();
             oralSavedText = (oralSavedText + ' ' + fin).trim();
           }
           const show = (oralSavedText + (inter.trim() ? ' ' + inter.trim() : '')).trim();
@@ -661,7 +675,13 @@ function renderOral() {
           }
         };
         oralSpeechRec.onend = () => {
-          if (oralListening) setTimeout(startCycle, 120);
+          if (oralListening && !isAndroid) {
+            setTimeout(startCycle, 150);
+          } else {
+            oralListening = false;
+            if (btnEl) btnEl.textContent = '🎙️ Dictar respuesta (transcribe)';
+            if (statusEl && statusEl.textContent.startsWith('🔴')) statusEl.textContent = '⏹️ Dictado finalizado. Tocá "Evaluar mi respuesta" o volvé a dictar para agregar más.';
+          }
         };
         oralSpeechRec.start();
       } catch (e) {
