@@ -609,8 +609,16 @@ function renderOral() {
     const txt = (document.getElementById('o-text').value || '').toLowerCase();
     const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const tNorm = norm(txt);
-    const hits = item.keys.filter(k => tNorm.includes(norm(k)));
-    const miss = item.keys.filter(k => !tNorm.includes(norm(k)));
+    const matchKey = (text, key) => {
+      const k = norm(key);
+      if (text.includes(k)) return true;
+      if (k === 'nomadas' || k === 'nomades') return /nomad[ae]s?/.test(text);
+      if (k === 'sedentarios') return /sedentari[oa]s?|sedentarismo/.test(text);
+      const stem = k.length > 5 ? k.replace(/(es|s|os|as)$/, '') : k;
+      return text.includes(stem);
+    };
+    const hits = item.keys.filter(k => matchKey(tNorm, k));
+    const miss = item.keys.filter(k => !matchKey(tNorm, k));
     const pct = Math.round((hits.length / item.keys.length) * 100);
     document.getElementById('o-eval-res').innerHTML = `
       <div class="callout ${pct >= 60 ? 'ok' : ''}">
