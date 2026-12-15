@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Educación Tecnológica 3° Año · Proyecto Tecnológico & 2° Cuatrimestre</title>
+<title>Educación Tecnológica 3° Año · Completo (1° y 2° Cuatrimestre + Oral)</title>
 <style>
   :root {
     --bg: #0b1120; --card: #162033; --card2: #1e293b; --border: #2c3e5a;
@@ -95,21 +95,85 @@
 <div class="container no-print">
   <div class="hero">
     <div>
-      <h1>⚙️ Educación Tecnológica 3° (3° 3ª) · 2° Cuatrimestre</h1>
-      <p>Proyecto Tecnológico Paso a Paso · Técnicas · Análisis de Producto · Sistemas y Control</p>
+      <h1>⚙️ Educación Tecnológica 3° (3° 3ª) · Completo para el Oral</h1>
+      <p>1° Cuatrimestre (Origen, Bienes/Servicios) · Proyecto Tecnológico · Técnicas y 9 Análisis · Sistemas/Control · Evaluación Oral</p>
     </div>
     <button class="btn ok" onclick="window.print()">🖨️ Imprimir Guía Completa + Práctica (A4)</button>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" data-tab="proyecto">1. 🎯 Proyecto Tecnológico (Clave)</button>
-    <button class="tab-btn" data-tab="tecnicas">2. ⚙️ Técnicas y Análisis</button>
-    <button class="tab-btn" data-tab="sistemas">3. 🔌 Sistemas, Bloques y Control</button>
-    <button class="tab-btn" data-tab="quiz">4. 📝 Simulacro (1 al 10)</button>
+    <button class="tab-btn active" data-tab="oral">🎤 1. Evaluación Oral (Mañana)</button>
+    <button class="tab-btn" data-tab="cuat1">🌱 2. 1er Cuatrimestre (Origen y Bienes)</button>
+    <button class="tab-btn" data-tab="proyecto">🎯 3. Proyecto Tecnológico</button>
+    <button class="tab-btn" data-tab="tecnicas">⚙️ 4. Técnicas y 9 Análisis</button>
+    <button class="tab-btn" data-tab="sistemas">🔌 5. Sistemas, Bloques y Control</button>
+    <button class="tab-btn" data-tab="quiz">📝 6. Simulacro (15 preg.)</button>
   </div>
 
-  <!-- TAB 1: PROYECTO TECNOLÓGICO -->
-  <section id="tab-proyecto" class="panel active">
+  <!-- TAB 1: EVALUACIÓN ORAL (MAÑANA) -->
+  <section id="tab-oral" class="panel active">
+    <div class="card">
+      <h2>🗣️ Guía oficial: ¿Cómo exponer un tema en el oral?</h2>
+      <div class="grid2">
+        <div class="step-card"><strong>1. Prepara tu exposición:</strong> Investigá en fuentes confiables, organizá las ideas en un esquema, elegí lo más importante y practicá varias veces.</div>
+        <div class="step-card"><strong>2. Explica con claridad:</strong> Hablá claro y con buen tono, usá lenguaje sencillo y preciso, explicá en orden y da ejemplos concretos.</div>
+        <div class="step-card"><strong>3. Usa apoyos visuales:</strong> Diapositivas, imágenes o carteles simples y legibles que complementen lo que decís.</div>
+        <div class="step-card"><strong>4. Conecta con tu audiencia:</strong> Mirá a la profe/audiencia, cuidá la postura y los gestos, e involucrá con ejemplos.</div>
+      </div>
+      <div class="callout ok" style="margin-top:10px;">
+        <strong>💡 Recordá los 5 puntos clave:</strong> 1) Conocé bien tu tema · 2) Confiá en vos mismo · 3) Mirá a tu audiencia · 4) Hablá claro y con respeto · 5) La práctica hace al maestro.
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h2 style="margin:0;">🎤 Simulador de Examen Oral (Pregunta sobre cualquier tema)</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="oral-filter" style="background:#0f172a;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-weight:700;">
+            <option value="all">Todas las preguntas (18)</option>
+            <option value="1c">1er Cuatrimestre (Origen, Bienes/Servicios)</option>
+            <option value="proyecto">Proyecto Tecnológico y TPs</option>
+            <option value="tecnicas">Técnicas y 9 Análisis de Producto</option>
+            <option value="sistemas">Sistemas, Bloques y Control</option>
+          </select>
+          <button class="btn sm" id="oral-random">🎲 Pregunta Aleatoria</button>
+        </div>
+      </div>
+      <div id="oralStage"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 1ER CUATRIMESTRE -->
+  <section id="tab-cuat1" class="panel">
+    <div class="card">
+      <h2>🌱 El Origen de la Tecnología (25/03/26)</h2>
+      <div class="callout">
+        La tecnología <strong>no es solo modernidad</strong>: nace con el primer instrumento que el ser humano usó para mejorar sus condiciones de vida y evolucionó en paralelo a la humanidad.
+      </div>
+      <div class="grid2">
+        <div class="step-card"><strong>Nómadas:</strong> Primeros grupos dedicados a la caza, pesca y recolección de frutos; avances orientados a la supervivencia.</div>
+        <div class="step-card"><strong>1ª Revolución Tecnológica (~10.000 años, Neolítico):</strong> Paso de <strong>nómadas a sedentarios</strong> gracias a mejores condiciones climáticas, desarrollo de agricultura, ganadería y herramientas.</div>
+        <div class="step-card"><strong>Conocimiento y Comunicación:</strong> El comercio, el transporte, la escritura, la imprenta e internet nos dieron acceso a materiales de todo el mundo y comunicación a distancia.</div>
+        <div class="step-card"><strong>Independencia del medio:</strong> La tecnología nos hizo más independientes del medio natural (frío, calor, lluvia).</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📦 Productos Tecnológicos: Artefactos, Bienes y Servicios (08/04 y 22/04)</h2>
+      <div class="callout ok">
+        <strong>Definición de Tecnología:</strong> Actividad social centrada en el <em>saber hacer</em> que, mediante el uso racional de recursos materiales e información, responde a necesidades diseñando y produciendo <strong>productos tecnológicos</strong> (bienes, procesos o servicios). También incluye <strong>artefactos</strong> (objetos artificiales creados por el hombre, ej. lanza) y organizaciones sociales (ej. tribus).
+      </div>
+      <div class="grid2">
+        <div class="step-card"><strong>Bienes:</strong> Medios u objetos <strong>materiales y tangibles</strong> que satisfacen necesidades (ej. campera, celular, sillón odontológico, computadora, hospital, hamburguesa).</div>
+        <div class="step-card"><strong>Servicios:</strong> Acciones o prestaciones <strong>inmateriales e intangibles</strong> que se producen y consumen al mismo tiempo (ej. limpieza, línea telefónica, préstamo bancario, internet, atención médica, cajero automático).</div>
+      </div>
+      <h3 style="margin:14px 0 8px;font-size:1rem;color:var(--amber);">⚡ Práctica rápida de carpeta: ¿Bien o Servicio?</h3>
+      <div id="bsStage"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: PROYECTO TECNOLÓGICO -->
+  <section id="tab-proyecto" class="panel">
     <div class="card">
       <h2>🎯 ¿Qué es un Proyecto Tecnológico?</h2>
       <div class="callout ok">
@@ -155,14 +219,20 @@
       </table>
     </div>
     <div class="card">
-      <h2>🔍 Los 9 Análisis de un Producto (Ejemplo: Celular)</h2>
+      <h2>🔍 Los 9 Análisis de un Producto (Carpeta 17/06 y TP Caja-Basurero 24/06)</h2>
+      <div class="callout">
+        <strong>¿Qué es?</strong> Estudio detallado de un producto tecnológico. <strong>¿Para qué sirve?</strong> Para comprender sus características, funcionamiento y materiales. <strong>¿Cómo se realiza?</strong> Observando el producto, identificando sus partes y analizando cómo se relacionan.
+      </div>
       <div class="grid2">
-        <div class="step-card"><strong>Morfológico:</strong> Forma, tamaño y color (rectangular, ~15 cm, negro).</div>
-        <div class="step-card"><strong>Estructural:</strong> Partes que lo integran (pantalla, batería, carcasa, placa).</div>
-        <div class="step-card"><strong>Funcional / Funcionamiento:</strong> Para qué sirve y cómo funciona.</div>
-        <div class="step-card"><strong>Económico:</strong> Costo de fabricación, precio de venta y mantenimiento.</div>
-        <div class="step-card"><strong>Relacional:</strong> Cómo se vincula con las personas y el entorno (mensajes, trabajo).</div>
-        <div class="step-card"><strong>Histórico / Surgimiento:</strong> Cómo era antes (con cable) y cómo evolucionó (portátil).</div>
+        <div class="step-card"><strong>1. Morfológico:</strong> Forma, tamaño, color y apariencia.<br><span style="color:var(--muted);font-size:0.84rem;">Ej. Caja basurero: prismática (30×30 a 40×40 cm); Verde (reciclables), Negro (no reciclable), Marrón (orgánicos). Celular: rectangular, negro.</span></div>
+        <div class="step-card"><strong>2. Estructural:</strong> Partes o componentes y cómo se unen.<br><span style="color:var(--muted);font-size:0.84rem;">Ej. Caja: afiche, pegamento, caras, fondos, cinta y dibujo unidos con plasticola y cinta.</span></div>
+        <div class="step-card"><strong>3. Funcional:</strong> Para qué sirve y qué necesidad satisface.<br><span style="color:var(--muted);font-size:0.84rem;">Ej. Caja: contenedor temporal de residuos para mantener limpio el curso.</span></div>
+        <div class="step-card"><strong>4. Del Funcionamiento:</strong> Cómo funciona y cómo se utiliza.<br><span style="color:var(--muted);font-size:0.84rem;">Ej. Caja: retiene residuos secos y al llenarse se vacía/recicla fácilmente.</span></div>
+        <div class="step-card"><strong>5. Tecnológico:</strong> Materiales, herramientas y pasos de fabricación.<br><span style="color:var(--muted);font-size:0.84rem;">Ej. Caja: cartón, papel, plasticola, cinta pack; medir, recortar, forrar, reforzar y pegar dibujo.</span></div>
+        <div class="step-card"><strong>6. Económico:</strong> Costo de fabricación, precio y mantenimiento.<br><span style="color:var(--muted);font-size:0.84rem;">Ej. Caja: aprox. $3.000, muy económica de hacer y mantener.</span></div>
+        <div class="step-card"><strong>7. Comparativo:</strong> Compara con productos similares (ventajas/diferencias).<br><span style="color:var(--muted);font-size:0.84rem;">Ej. Vs. tacho de plástico: el plástico es más resistente, pero el de cartón es mucho más barato.</span></div>
+        <div class="step-card"><strong>8. Relacional:</strong> Relación del producto con las personas y el entorno.<br><span style="color:var(--muted);font-size:0.84rem;">Ej. Caja: lo usan los alumnos en aulas con basura en el piso. Celular: para mensajes y trabajo.</span></div>
+        <div class="step-card"><strong>9. Surgimiento y Evolución Histórica:</strong> Origen y cambios en el tiempo.<br><span style="color:var(--muted);font-size:0.84rem;">Ej. Caja común sin uso → basurero útil y decorado. Celular: antes con cable fijo → hoy portátil con batería.</span></div>
       </div>
     </div>
   </section>
@@ -170,29 +240,40 @@
   <!-- TAB 3: SISTEMAS Y CONTROL -->
   <section id="tab-sistemas" class="panel">
     <div class="card">
-      <h2>🔌 Sistemas, Subsistemas y Diagrama de Bloques</h2>
+      <h2>🔌 Sistemas, Subsistemas, Límites, Función y Flujos (Act. 1 y 2 · 26/08)</h2>
       <div class="callout">
-        • <strong>Sistema:</strong> conjunto de partes organizadas que trabajan juntas para lograr un objetivo común.<br>
-        • <strong>Subsistema:</strong> sistema más chico con una tarea específica dentro de un sistema mayor.<br>
-        • <strong>Caso Licuadora:</strong> Entradas = energía eléctrica, fruta, leche, hielo | Subsistemas = cable/enchufe, botón, motor, cuchillas | Salida = licuado.
+        • <strong>Sistema:</strong> conjunto de partes interconectadas que trabajan juntas para un fin común. <em>(Si una linterna está desarmada sobre la mesa, NO es un sistema porque sus partes están sueltas y no interactúan).</em><br>
+        • <strong>Natural vs. Artificial:</strong> un <strong>hormiguero</strong> es un <em>sistema natural</em> (seres vivos sin intervención humana); una bici o pava es <em>artificial</em>.<br>
+        • <strong>Subsistema:</strong> parte menor con tarea específica (ej. en una bici: <em>subsistema de transmisión</em> = pedales, plato, cadena y piñón; en un lavarropas: bomba de agua vs. motor del tambor).<br>
+        • <strong>Límite:</strong> separa el sistema del entorno (ej. termo = pared doble de acero con vacío; aula = el timbre del patio está afuera del límite, pero su sonido lo cruza).<br>
+        • <strong>Función:</strong> tarea técnica del elemento (ej. aspas = desplazar aire; manija de baquelita = aislar el calor y evitar quemaduras).
       </div>
+      <table>
+        <thead><tr><th>Sistema</th><th>Entradas (Materia · Energía · Info)</th><th>Salidas (Producto · Desecho)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Auto</strong></td><td>Nafta/gasolina · Energía mecánica · Encendido</td><td>Transporte · Gases de escape</td></tr>
+          <tr><td><strong>Licuadora</strong></td><td>Frutas/leche · Energía eléctrica · Botón/velocidad</td><td>Licuado o jugo · Restos de bagazo</td></tr>
+          <tr><td><strong>Secador de pelo</strong></td><td>Aire ambiente · Energía eléctrica · Botón encendido/calor</td><td>Aire caliente/fresco · Calor</td></tr>
+          <tr><td><strong>Pava eléctrica</strong></td><td>Agua · Energía eléctrica · Botón (válvula → resistencia)</td><td>Agua caliente · Vapor/calor</td></tr>
+        </tbody>
+      </table>
       <table>
         <thead><tr><th>Símbolo</th><th>Nombre</th><th>Qué representa</th><th>Ejemplos</th></tr></thead>
         <tbody>
           <tr><td>☁️ <strong>Nube</strong></td><td>Fuente / Sumidero</td><td>Recurso externo fuera del sistema</td><td>Sol, red eléctrica, red de agua</td></tr>
-          <tr><td>🟩 <strong>Bloque</strong></td><td>Elemento / Subsistema</td><td>Transforma, almacena o transporta materia, energía o info</td><td>Motor, licuadora, batería</td></tr>
-          <tr><td>⋈ <strong>Válvula</strong></td><td>Elemento de Control</td><td>Regula el paso o cantidad de un flujo</td><td>Interruptor, llave de paso, semáforo</td></tr>
+          <tr><td>🟩 <strong>Bloque</strong></td><td>Elemento / Subsistema</td><td>Transforma, almacena o transporta materia, energía o info</td><td>Motor, resistencia, batería</td></tr>
+          <tr><td>⋈ <strong>Válvula</strong></td><td>Elemento de Control</td><td>Regula el paso o cantidad de un flujo</td><td>Interruptor, selector, llave de paso</td></tr>
         </tbody>
       </table>
     </div>
     <div class="card">
-      <h2>🤖 Sistemas de Control: Manual vs. Automático</h2>
+      <h2>🤖 Sistemas de Control: Manual vs. Automático (Ficha + Iluminación Automática)</h2>
       <div class="grid2">
-        <div class="step-card"><strong>Control Manual:</strong> Necesita la acción directa de una <strong>persona</strong> (ej. prender la luz con una tecla).</div>
-        <div class="step-card"><strong>Control Automático:</strong> Funciona de manera <strong>autónoma</strong> usando:<br>
-          1) <strong>Sensores:</strong> detectan cambios y dan información.<br>
-          2) <strong>Controlador:</strong> procesa la info y decide.<br>
-          3) <strong>Actuadores:</strong> ejecutan la acción (motor, foco, bomba).
+        <div class="step-card"><strong>Control Manual:</strong> Requiere la acción directa de una <strong>persona</strong> (ej. lámpara de escritorio: energía eléctrica → control manual → foco → iluminación; NO tiene sensor).</div>
+        <div class="step-card"><strong>Control Automático:</strong> Realiza acciones de forma <strong>autónoma</strong> para regularse (ej. aire acondicionado, puerta automática, luz automática):<br>
+          1) <strong>Sensores:</strong> detectan cambios del entorno y envían información (proximidad, movimiento, temperatura).<br>
+          2) <strong>Controlador / Regulador:</strong> procesa la info, regula energía y decide.<br>
+          3) <strong>Actuadores:</strong> ejecutan la acción (luces LED, compresor, motor eléctrico).
         </div>
       </div>
     </div>
@@ -202,7 +283,7 @@
   <section id="tab-quiz" class="panel">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <h2 style="margin:0;">📝 Simulacro Tipo Prueba (10 preguntas · Nota del 1 al 10)</h2>
+        <h2 style="margin:0;">📝 Simulacro Tipo Prueba (15 preguntas · Nota del 1 al 10)</h2>
         <button class="btn sec sm" id="btn-q-reset">↻ Reiniciar</button>
       </div>
       <div id="quizStage"></div>
@@ -366,14 +447,19 @@ const QS = [
   { q: 'El análisis que estudia la FORMA, tamaño y color de un producto es el:', opts: ['Análisis Morfológico', 'Análisis Económico', 'Análisis Relacional'], ans: 0, exp: 'Morfológico = forma; Estructural = partes; Funcional = para qué sirve.' },
   { q: 'En un diagrama de bloques, ¿qué representa la NUBE?', opts: ['Un motor eléctrico', 'Un interruptor manual', 'Una fuente o sumidero externo fuera del sistema (ej. Sol o red eléctrica)'], ans: 2, exp: 'La nube representa recursos externos al límite del sistema.' },
   { q: 'Un sistema de iluminación que se prende solo cuando detecta movimiento tiene:', opts: ['Control Manual', 'Control Automático', 'Técnica Artesanal'], ans: 1, exp: 'Actúa de manera autónoma mediante sensor, controlador y actuador.' },
-  { q: 'En un sistema automático, ¿qué componente DETECTA cambios del entorno y envía información?', opts: ['Actuador', 'Sensor', 'Válvula manual'], ans: 1, exp: 'Sensor (detecta) → Controlador (procesa) → Actuador (ejecuta).' }
+  { q: 'En un sistema automático, ¿qué componente DETECTA cambios del entorno y envía información?', opts: ['Actuador', 'Sensor', 'Válvula manual'], ans: 1, exp: 'Sensor (detecta) → Controlador (procesa) → Actuador (ejecuta).' },
+  { q: '¿Cuál de estos productos tecnológicos es un SERVICIO (intangible)?', opts: ['Sillón odontológico', 'Atención médica', 'Campera'], ans: 1, exp: 'Los servicios son prestaciones inmateriales que se producen y consumen al mismo tiempo.' },
+  { q: 'La 1ª Revolución Tecnológica (~10.000 años, Neolítico) fue el paso de:', opts: ['Nómadas a sedentarios (agricultura y ganadería)', 'Fábricas a internet', 'Control manual a automático'], ans: 0, exp: 'Al mejorar el clima, desarrollaron técnicas agrícolas/ganaderas y herramientas para vivir en un lugar fijo.' },
+  { q: 'Si una linterna está desarmada con sus piezas sueltas sobre la mesa, ¿tenemos un sistema?', opts: ['Sí, porque tiene pilas y foco', 'No, porque sus partes no están interconectadas ni interactúan entre sí', 'Sí, es un sistema natural'], ans: 1, exp: 'Un sistema requiere que sus componentes estén interconectados para cumplir una función común (Act. 1).' },
+  { q: 'En una bicicleta, los pedales, el plato, la cadena y el piñón forman el:', opts: ['Subsistema de transmisión', 'Controlador automático', 'Análisis morfológico'], ans: 0, exp: 'Es el subsistema encargado de transmitir la fuerza del pedaleo a la rueda trasera.' }
 ];
 const qAns = {};
 function renderQuiz() {
   const done = QS.filter((_, i) => qAns[i] !== undefined).length;
   const ok = QS.filter((q, i) => qAns[i] === q.ans).length;
+  const nota = ((ok / QS.length) * 10).toFixed(1);
   document.getElementById('quizStage').innerHTML = `
-    ${done === QS.length ? `<div class="callout ok">🏁 <strong>Nota del Simulacro: ${ok} / 10</strong> (${ok >= 6 ? '¡Aprobado!' : 'Repasar las que fallaron'})</div>` : ''}
+    ${done === QS.length ? `<div class="callout ok">🏁 <strong>Nota del Simulacro: ${nota} / 10 (${ok}/${QS.length} aciertos)</strong> — ${Number(nota) >= 6 ? '¡Aprobado!' : 'Repasar las que fallaron'}</div>` : ''}
     ${QS.map((q, i) => {
       const p = qAns[i];
       return `<div class="step-card" style="margin-bottom:10px;border-left-color:var(--accent);">
@@ -399,6 +485,166 @@ document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', (
   document.querySelectorAll('.tab-btn').forEach(x => x.classList.toggle('active', x === b));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + b.getAttribute('data-tab')));
 }));
+
+/* ==================== BIENES VS SERVICIOS ==================== */
+const BS_ITEMS = [
+  { name: 'Campera', ans: 'Bien' },
+  { name: 'Limpieza de edificio', ans: 'Servicio' },
+  { name: 'Celular', ans: 'Bien' },
+  { name: 'Línea telefónica', ans: 'Servicio' },
+  { name: 'Préstamo bancario', ans: 'Servicio' },
+  { name: 'Internet', ans: 'Servicio' },
+  { name: 'Atención médica', ans: 'Servicio' },
+  { name: 'Sillón odontológico', ans: 'Bien' },
+  { name: 'Cajero automático', ans: 'Servicio' },
+  { name: 'Computadora', ans: 'Bien' }
+];
+const bsAns = {};
+function renderBs() {
+  const st = document.getElementById('bsStage');
+  if (!st) return;
+  const okCount = BS_ITEMS.filter((it, i) => bsAns[i] === it.ans).length;
+  const doneCount = BS_ITEMS.filter((_, i) => bsAns[i] !== undefined).length;
+  st.innerHTML = `<div class="grid2">` + BS_ITEMS.map((it, i) => {
+    const p = bsAns[i];
+    return `<div class="step-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <strong>${it.name}</strong>
+      <div style="display:flex;gap:5px;">
+        <button class="btn sm ${p==='Bien'?(p===it.ans?'ok':'warn'):'sec'}" data-bsi="${i}" data-bsv="Bien">Bien</button>
+        <button class="btn sm ${p==='Servicio'?(p===it.ans?'ok':'warn'):'sec'}" data-bsi="${i}" data-bsv="Servicio">Servicio</button>
+      </div>
+    </div>`;
+  }).join('') + `</div>` + (doneCount === BS_ITEMS.length ? `<div class="callout ok" style="margin-top:10px;">Resultado Bienes vs. Servicios: <strong>${okCount} / ${BS_ITEMS.length}</strong></div>` : '');
+  st.querySelectorAll('[data-bsi]').forEach(b => b.addEventListener('click', () => {
+    bsAns[Number(b.getAttribute('data-bsi'))] = b.getAttribute('data-bsv');
+    renderBs();
+  }));
+}
+renderBs();
+
+/* ==================== EVALUACIÓN ORAL CON VOZ Y CONCEPTOS ==================== */
+const ORAL_QS = [
+  { cat: '1c', label: '1° Cuat.', q: '¿Qué es la Tecnología y cuál fue la Primera Revolución Tecnológica?', keys: ['necesidades', 'recursos', 'nómadas', 'sedentarios', 'agricultura'], model: 'La tecnología es una actividad social centrada en el saber hacer que usa recursos materiales e información para crear bienes, procesos o servicios que satisfacen necesidades. La Primera Revolución Tecnológica (~10.000 años, Neolítico) fue el paso de nómadas a sedentarios gracias a la agricultura, la ganadería y nuevas herramientas.' },
+  { cat: '1c', label: '1° Cuat.', q: '¿Cuál es la diferencia entre un Bien y un Servicio? Da 2 ejemplos de cada uno.', keys: ['material', 'tangible', 'intangible', 'ejemplo'], model: 'Los Bienes son objetos materiales y tangibles (ej. campera, celular, computadora). Los Servicios son acciones o prestaciones inmateriales e intangibles que se producen y consumen al mismo tiempo (ej. internet, atención médica, limpieza).' },
+  { cat: '1c', label: '1° Cuat.', q: '¿Qué es un artefacto tecnológico y qué otros productos tecnológicos existen?', keys: ['artificial', 'naturaleza', 'organización', 'servicios'], model: 'Un artefacto es un objeto artificial creado por el ser humano con materiales naturales que no existía en la naturaleza (ej. una lanza). También son productos tecnológicos los procesos, los servicios y las formas de organización social (ej. tribus).' },
+  { cat: 'proyecto', label: 'Proyecto', q: '¿Qué es un Proyecto Tecnológico y cuáles son sus 6 etapas en orden?', keys: ['proceso', 'problema', 'soluciones', 'planificación', 'construcción', 'evaluación'], model: 'Es un proceso organizado que busca resolver problemas o satisfacer necesidades mediante una propuesta. Sus 6 etapas son: 1) Identificación del problema/necesidad, 2) Búsqueda de posibles soluciones, 3) Selección de la propuesta más adecuada, 4) Planificación de materiales y pasos, 5) Construcción o ejecución, 6) Evaluación del resultado.' },
+  { cat: 'proyecto', label: 'Proyecto', q: 'Explicá un caso real de Proyecto Tecnológico de tu carpeta (borradores o agua/barro).', keys: ['problema', 'solución', 'materiales', 'resultado'], model: 'Ejemplo del TP 1: 1) Problema: no había lugar fijo para guardar los borradores del aula. 2) Soluciones: caja, repisa o soporte reciclado. 3) Selección: fabricar un soporte con cartón y botellas. 4) Planificación: boceto y materiales. 5) Construcción: cortar, pegar y ensamblar. 6) Evaluación: los borradores quedaron ordenados y fáciles de encontrar.' },
+  { cat: 'tecnicas', label: 'Técnicas', q: '¿Qué es una Técnica? Nombrá sus 4 elementos clave.', keys: ['pasos', 'operador', 'herramientas', 'objetivo'], model: 'Una técnica es un conjunto de pasos o procedimientos ordenados que realiza un operador utilizando materiales y herramientas para alcanzar un objetivo o resolver un problema.' },
+  { cat: 'tecnicas', label: 'Técnicas', q: '¿En qué se diferencia la Técnica Artesanal de la Técnica Industrial?', keys: ['manual', 'máquinas', 'cantidad', 'iguales', 'únicos'], model: 'La técnica artesanal se hace manualmente con herramientas simples, lleva más tiempo, produce poca cantidad y cada producto es único o diferente. La industrial usa máquinas complejas y automatizadas, produce en serie grandes cantidades en menos tiempo y todos los productos son iguales.' },
+  { cat: 'tecnicas', label: 'Análisis', q: '¿Qué es el Análisis de Producto y para qué sirve?', keys: ['estudio', 'características', 'funcionamiento', 'materiales'], model: 'Es el estudio o examen detallado de un producto tecnológico. Sirve para comprender sus características, su funcionamiento y los materiales que lo componen, observando sus partes y cómo se relacionan.' },
+  { cat: 'tecnicas', label: 'Análisis', q: 'Diferenciá Análisis Morfológico, Estructural y Funcional con un ejemplo.', keys: ['forma', 'partes', 'sirve', 'necesidad'], model: 'Morfológico estudia la forma, tamaño y color (ej. caja prismática verde). Estructural identifica sus partes y cómo se unen (caras, afiche, cinta). Funcional determina para qué sirve y qué necesidad satisface (contener basura para mantener limpio el curso).' },
+  { cat: 'tecnicas', label: 'Análisis', q: '¿Qué estudian los análisis Tecnológico, Económico y Comparativo?', keys: ['materiales', 'costo', 'similares', 'ventajas'], model: 'El Tecnológico examina materiales, herramientas y fabricación. El Económico evalúa el costo, precio de venta y mantenimiento. El Comparativo compara el producto con otros similares para ver ventajas y diferencias (ej. caja de cartón más barata vs. tacho plástico más resistente).' },
+  { cat: 'tecnicas', label: 'Análisis', q: '¿Qué estudian el Análisis Relacional y el de Surgimiento/Evolución Histórica?', keys: ['personas', 'entorno', 'origen', 'cambios'], model: 'El Relacional analiza cómo se vincula el producto con las personas y el entorno (ej. celular para trabajar/mensajear). El de Surgimiento y Evolución estudia su origen y cómo cambió con el tiempo (ej. teléfono fijo con cable → celular portátil con batería).' },
+  { cat: 'sistemas', label: 'Sistemas', q: '¿Qué es un Sistema? ¿Por qué una linterna desarmada sobre la mesa NO es un sistema?', keys: ['partes', 'interconectadas', 'función', 'sueltas'], model: 'Un sistema es un conjunto de partes interconectadas que interactúan para cumplir un objetivo común. Si la linterna está desarmada, sus piezas están sueltas, no interactúan entre sí y no pueden iluminar.' },
+  { cat: 'sistemas', label: 'Sistemas', q: '¿Qué es un Subsistema? Da un ejemplo en la bicicleta o el lavarropas.', keys: ['tarea', 'transmisión', 'dividir', 'reparación'], model: 'Es un sistema menor con una tarea específica dentro de un sistema mayor (ej. en la bici, pedales-plato-cadena-piñón forman el subsistema de transmisión). Dividir en subsistemas facilita el diseño, la fabricación y la reparación.' },
+  { cat: 'sistemas', label: 'Sistemas', q: '¿Qué es el Límite de un sistema y qué pasa con las Entradas y Salidas?', keys: ['separa', 'entorno', 'materia', 'energía', 'información'], model: 'El límite separa físicamente o conceptualmente al sistema de su entorno (ej. pared doble de acero del termo). Por ese límite cruzan Entradas (materia, energía e información) y Salidas (productos y desechos).' },
+  { cat: 'sistemas', label: 'Bloques', q: 'En un Diagrama de Bloques, ¿qué representan la Nube, el Bloque y la Válvula?', keys: ['externo', 'transforma', 'regula', 'flujo'], model: 'La Nube representa una fuente o sumidero externo fuera del sistema (Sol, red eléctrica). El Bloque representa un subsistema que transforma o transporta flujos (motor, resistencia). La Válvula representa un elemento de control que regula el paso de un flujo (interruptor, botón).' },
+  { cat: 'sistemas', label: 'Bloques', q: 'Explicá cómo funciona una Pava Eléctrica usando materia, energía e información.', keys: ['usuario', 'agua', 'energía', 'botón', 'resistencia'], model: 'El usuario conecta la pava a la energía eléctrica, carga el agua (materia) y presiona el botón de encendido (información/válvula). La energía pasa por la resistencia, eleva la temperatura y calienta el agua hasta obtener agua caliente.' },
+  { cat: 'sistemas', label: 'Control', q: '¿En qué se diferencia el Control Manual del Control Automático? Da ejemplos.', keys: ['persona', 'autónoma', 'sensor', 'actuador'], model: 'El Control Manual necesita la acción directa de una persona (ej. lámpara de escritorio con tecla, sin sensor). El Automático funciona de forma autónoma para regularse (ej. aire acondicionado o luz automática con sensor).' },
+  { cat: 'sistemas', label: 'Control', q: 'En un sistema automático (como iluminación con sensor), ¿qué hacen Sensor, Controlador y Actuador?', keys: ['detecta', 'procesa', 'ejecuta', 'luz'], model: '1) Sensor: detecta cambios del entorno (movimiento) y envía información. 2) Controlador/Regulador: procesa la información, regula la energía y decide. 3) Actuador: ejecuta la acción final (enciende la luz LED).' }
+];
+
+let oralIdx = 0, oralRec = null, oralChunks = [], oralAudioUrl = null, oralSpeechRec = null, oralListening = false;
+function getFilteredOral() {
+  const f = document.getElementById('oral-filter')?.value || 'all';
+  return f === 'all' ? ORAL_QS : ORAL_QS.filter(q => q.cat === f);
+}
+function renderOral() {
+  const list = getFilteredOral();
+  if (!list.length) return;
+  if (oralIdx >= list.length) oralIdx = 0;
+  const item = list[oralIdx];
+  const st = document.getElementById('oralStage');
+  if (!st) return;
+  st.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+      <span class="pill">${item.label} · Pregunta ${oralIdx + 1} de ${list.length}</span>
+      <div style="display:flex;gap:6px;">
+        <button class="btn sec sm" id="o-prev">◀ Anterior</button>
+        <button class="btn sec sm" id="o-next">Siguiente ▶</button>
+      </div>
+    </div>
+    <div class="callout" style="font-size:1.05rem;font-weight:700;">❓ ${item.q}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+      <button class="btn ok" id="o-rec">${oralListening ? '⏹️ Detener grabación' : '🎙️ Grabar respuesta en voz alta'}</button>
+      <button class="btn sec" id="o-eval">✅ Evaluar mi respuesta</button>
+      <button class="btn sec" id="o-show">👁️ Ver respuesta modelo</button>
+    </div>
+    <textarea id="o-text" placeholder="Acá aparece lo que decís por micrófono (o podés escribir tu resumen para practicar)..."></textarea>
+    <div id="o-audio-wrap" style="margin-top:8px;">${oralAudioUrl ? `<audio controls src="${oralAudioUrl}" style="width:100%;height:36px;"></audio>` : ''}</div>
+    <div id="o-eval-res" style="margin-top:8px;"></div>
+    <div id="o-model-res" style="display:none;margin-top:8px;" class="callout ok"><strong>Respuesta modelo ideal para decirle a la profe:</strong><br>${item.model}</div>
+  `;
+  document.getElementById('o-prev').addEventListener('click', () => { oralIdx = (oralIdx - 1 + list.length) % list.length; oralAudioUrl = null; renderOral(); });
+  document.getElementById('o-next').addEventListener('click', () => { oralIdx = (oralIdx + 1) % list.length; oralAudioUrl = null; renderOral(); });
+  document.getElementById('o-show').addEventListener('click', () => {
+    const el = document.getElementById('o-model-res');
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  });
+  document.getElementById('o-eval').addEventListener('click', () => {
+    const txt = (document.getElementById('o-text').value || '').toLowerCase();
+    const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const tNorm = norm(txt);
+    const hits = item.keys.filter(k => tNorm.includes(norm(k)));
+    const miss = item.keys.filter(k => !tNorm.includes(norm(k)));
+    const pct = Math.round((hits.length / item.keys.length) * 100);
+    document.getElementById('o-eval-res').innerHTML = `
+      <div class="callout ${pct >= 60 ? 'ok' : ''}">
+        <strong>Cobertura de conceptos clave: ${hits.length}/${item.keys.length} (${pct}%)</strong><br>
+        ${hits.length ? `✅ <strong>Mencionaste:</strong> ${hits.join(', ')}<br>` : ''}
+        ${miss.length ? `⚠️ <strong>Te faltó incluir:</strong> ${miss.join(', ')}` : '🎉 ¡Excelente! Incluiste todos los conceptos clave.'}
+      </div>`;
+  });
+  document.getElementById('o-rec').addEventListener('click', async () => {
+    if (oralListening) {
+      oralListening = false;
+      try { oralRec && oralRec.stop(); } catch(e){}
+      try { oralSpeechRec && oralSpeechRec.stop(); } catch(e){}
+      renderOral();
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      oralChunks = [];
+      oralRec = new MediaRecorder(stream);
+      oralRec.ondataavailable = e => { if (e.data.size > 0) oralChunks.push(e.data); };
+      oralRec.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        const blob = new Blob(oralChunks, { type: 'audio/webm' });
+        oralAudioUrl = URL.createObjectURL(blob);
+        const wrap = document.getElementById('o-audio-wrap');
+        if (wrap) wrap.innerHTML = `<audio controls src="${oralAudioUrl}" style="width:100%;height:36px;"></audio>`;
+      };
+      oralRec.start();
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR) {
+        oralSpeechRec = new SR();
+        oralSpeechRec.lang = 'es-AR';
+        oralSpeechRec.continuous = true;
+        oralSpeechRec.interimResults = true;
+        oralSpeechRec.onresult = ev => {
+          let full = '';
+          for (let i = 0; i < ev.results.length; i++) full += ev.results[i][0].transcript + ' ';
+          const tx = document.getElementById('o-text');
+          if (tx) tx.value = full.trim();
+        };
+        oralSpeechRec.start();
+      }
+      oralListening = true;
+      document.getElementById('o-rec').textContent = '⏹️ Detener grabación';
+    } catch (err) {
+      alert('No se pudo acceder al micrófono. Podés escribir tu respuesta en el cuadro y tocar "Evaluar mi respuesta".');
+    }
+  });
+}
+document.getElementById('oral-filter')?.addEventListener('change', () => { oralIdx = 0; oralAudioUrl = null; renderOral(); });
+document.getElementById('oral-random')?.addEventListener('click', () => {
+  const list = getFilteredOral();
+  oralIdx = Math.floor(Math.random() * list.length);
+  oralAudioUrl = null;
+  renderOral();
+});
+renderOral();
 </script>
 </body>
 </html>
